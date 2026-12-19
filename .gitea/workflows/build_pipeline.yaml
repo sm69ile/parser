@@ -6,12 +6,12 @@ env:
   UPLOAD_PATH: ${{ github.server_url }}/api/packages/${{ github.repository_owner }}/generic/${{ vars.PACKAGE_NAME }}/${{ vars.PACKAGE_VERSION }}/${{ env.PACKAGE_STRING }}
   
 jobs:
-  Memo Pipeline Runner:
+  Parser Pipeline Runner:
     runs-on: ubuntu-latest
     container:
       volumes:
         - /etc/ssl/certs:/etc/ssl/certs:ro
-        - /mnt/.ix-apps/app_mounts/gitea-act-runner/data:/mnt/data
+        - /mnt/pool1/apps/gitea-act-runner-data:/mnt/data
     steps:
       - name: Test if the package already exists
         run: |
